@@ -1,44 +1,45 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calculator</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="calculator">
-    <div class="display">
-      <div id="previous-operand" class="previous-operand"></div>
-      <div id="current-operand" class="current-operand">0</div>
+
+    <div class="calculator">
+
+        <input type="text" id="display" value="0" readonly>
+
+        <div class="buttons">
+            <button id="clear" class="wide">C</button>
+            <button id="back">Back</button>
+            <button class="operator" value="/">÷</button>
+
+            <button class="number">7</button>
+            <button class="number">8</button>
+            <button class="number">9</button>
+            <button class="operator" value="*">×</button>
+
+            <button class="number">4</button>
+            <button class="number">5</button>
+            <button class="number">6</button>
+            <button class="operator" value="-">-</button>
+
+            <button class="number">1</button>
+            <button class="number">2</button>
+            <button class="number">3</button>
+            <button class="operator" value="+">+</button>
+
+            <button class="number wide">0</button>
+            <button class="number">.</button>
+            <button id="equal">=</button>
+        </div>
+
     </div>
 
-    <div class="buttons">
-      <button class="btn action span-two" data-action="clear">C</button>
-      <button class="btn action" data-action="delete">back</button>
-      <button class="btn operator" data-operator="/">÷</button>
-
-      <button class="btn number" data-number="7">7</button>
-      <button class="btn number" data-number="8">8</button>
-      <button class="btn number" data-number="9">9</button>
-      <button class="btn operator" data-operator="*">×</button>
-
-      <button class="btn number" data-number="4">4</button>
-      <button class="btn number" data-number="5">5</button>
-      <button class="btn number" data-number="6">6</button>
-      <button class="btn operator" data-operator="-">−</button>
-
-      <button class="btn number" data-number="1">1</button>
-      <button class="btn number" data-number="2">2</button>
-      <button class="btn number" data-number="3">3</button>
-      <button class="btn operator" data-operator="+">+</button>
-
-      <button class="btn number span-two" data-number="0">0</button>
-      <button class="btn number" data-decimal=".">.</button>
-      <button class="btn equals" data-action="equals">=</button>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

@@ -1,164 +1,122 @@
-const previousDisplay = document.getElementById("previous-operand");
-const currentDisplay = document.getElementById("current-operand");
 
-const numberButtons = document.querySelectorAll("[data-number]");
-const decimalButton = document.querySelector("[data-decimal]");
-const operatorButtons = document.querySelectorAll("[data-operator]");
-const equalsButton = document.querySelector("[data-action='equals']");
-const clearButton = document.querySelector("[data-action='clear']");
-const deleteButton = document.querySelector("[data-action='delete']");
+var display = document.getElementById("display");
 
-let currentInput = "0";
-let previousValue = null;
-let selectedOperator = null;
-let shouldResetDisplay = false;
+var numbers = document.querySelectorAll(".number");
+var operators = document.querySelectorAll(".operator");
 
-function getOperatorSymbol(op) {
-  switch (op) {
-    case "+": return "+";
-    case "-": return "−";
-    case "*": return "×";
-    case "/": return "÷";
-    default: return "";
-  }
+var firstNumber = 0;
+var sign = "";
+var newNumber = false;
+
+// Number buttons
+for (var i = 0; i < numbers.length; i++) {
+    numbers[i].addEventListener("click", function() {
+        addNumber(this.innerText);
+    });
 }
 
-function updateDisplay() {
-  currentDisplay.textContent = currentInput;
+function addNumber(num) {
+    if (newNumber || display.value == "Error") {
+        display.value = "0";
+        newNumber = false;
+    }
 
-  if (selectedOperator !== null && previousValue !== null) {
-    previousDisplay.textContent = `${previousValue} ${getOperatorSymbol(selectedOperator)}`;
-  } else {
-    previousDisplay.textContent = "";
-  }
+    if (num == ".") {
+        if (!display.value.includes(".")) {
+            display.value += ".";
+        }
+    } else if (display.value == "0") {
+        display.value = num;
+    } else {
+        display.value += num;
+    }
 }
 
-function appendNumber(num) {
-  if (currentInput === "Error" || shouldResetDisplay) {
-    currentInput = num;
-    shouldResetDisplay = false;
-  } else if (currentInput === "0") {
-    currentInput = num;
-  } else {
-    currentInput += num;
-  }
-  updateDisplay();
+// Operator buttons
+for (var i = 0; i < operators.length; i++) {
+    operators[i].addEventListener("click", function() {
+        selectOperator(this.value);
+    });
 }
 
-function appendDecimal() {
-  if (currentInput === "Error" || shouldResetDisplay) {
-    currentInput = "0.";
-    shouldResetDisplay = false;
-    updateDisplay();
-    return;
-  }
+function selectOperator(op) {
+    if (display.value == "Error") {
+        return;
+    }
 
-  if (!currentInput.includes(".")) {
-    currentInput += ".";
-    updateDisplay();
-  }
+    if (sign != "" && newNumber == false) {
+        calculate();
+    }
+
+    if (display.value == "Error") {
+        return;
+    }
+
+    firstNumber = parseFloat(display.value);
+    sign = op;
+    newNumber = true;
 }
 
 function calculate() {
-  if (selectedOperator === null || previousValue === null || currentInput === "Error") {
-    return;
-  }
-
-  const currentValue = parseFloat(currentInput);
-  let result;
-
-  switch (selectedOperator) {
-    case "+":
-      result = previousValue + currentValue;
-      break;
-    case "-":
-      result = previousValue - currentValue;
-      break;
-    case "*":
-      result = previousValue * currentValue;
-      break;
-    case "/":
-      if (currentValue === 0) {
-        currentInput = "Error";
-        previousValue = null;
-        selectedOperator = null;
-        shouldResetDisplay = true;
-        updateDisplay();
+    if (sign == "" || newNumber == true) {
         return;
-      }
-      result = previousValue / currentValue;
-      break;
-    default:
-      return;
-  }
-
-  // Avoid long floating-point decimals like 0.30000000000000004
-  currentInput = String(Number(result.toFixed(10)));
-  previousValue = null;
-  selectedOperator = null;
-  shouldResetDisplay = true;
-  updateDisplay();
-}
-
-function chooseOperator(op) {
-  if (currentInput === "Error") {
-    return;
-  }
-
-  // Evaluate previous step first so chaining like 5 + 3 × 2 works seamlessly
-  if (selectedOperator !== null && !shouldResetDisplay) {
-    calculate();
-    if (currentInput === "Error") {
-      return;
     }
-  }
 
-  previousValue = parseFloat(currentInput);
-  selectedOperator = op;
-  shouldResetDisplay = true;
-  updateDisplay();
+    var secondNumber = parseFloat(display.value);
+    var result;
+
+    switch (sign) {
+        case "+":
+            result = firstNumber + secondNumber;
+            break;
+
+        case "-":
+            result = firstNumber - secondNumber;
+            break;
+
+        case "*":
+            result = firstNumber * secondNumber;
+            break;
+
+        case "/":
+            if (secondNumber == 0) {
+                result = "Error";
+            } else {
+                result = firstNumber / secondNumber;
+            }
+            break;
+    }
+
+    display.value = result;
+    sign = "";
+    newNumber = true;
 }
 
-function clearCalculator() {
-  currentInput = "0";
-  previousValue = null;
-  selectedOperator = null;
-  shouldResetDisplay = false;
-  updateDisplay();
-}
+document.getElementById("equal").addEventListener("click", calculate);
 
-function deleteLast() {
-  if (currentInput === "Error" || shouldResetDisplay) {
-    currentInput = "0";
-    shouldResetDisplay = false;
-    updateDisplay();
-    return;
-  }
-
-  if (currentInput.length === 1) {
-    currentInput = "0";
-  } else {
-    currentInput = currentInput.slice(0, -1);
-  }
-  updateDisplay();
-}
-
-numberButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    appendNumber(button.dataset.number);
-  });
+// Clear button
+document.getElementById("clear").addEventListener("click", function() {
+    display.value = "0";
+    firstNumber = 0;
+    sign = "";
+    newNumber = false;
 });
 
-decimalButton.addEventListener("click", appendDecimal);
+// Backspace button
+document.getElementById("back").addEventListener("click", function() {
+    if (newNumber && sign != "") {
+        return;
+    }
 
-operatorButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    chooseOperator(button.dataset.operator);
-  });
+    if (display.value == "Error") {
+        display.value = "0";
+    } else {
+        display.value = display.value.slice(0, -1);
+    }
+
+    if (display.value == "" || display.value == "-") {
+        display.value = "0";
+    }
+
+    newNumber = false;
 });
-
-equalsButton.addEventListener("click", calculate);
-clearButton.addEventListener("click", clearCalculator);
-deleteButton.addEventListener("click", deleteLast);
-
-updateDisplay();

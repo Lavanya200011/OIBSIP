@@ -1,0 +1,106 @@
+
+body {
+    margin: 0;
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+    color: #333333;
+}
+
+header {
+    background-color: #23395d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+h1, h2 {
+    font-family: Georgia, serif;
+}
+
+main {
+    width: 90%;
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+.photo {
+    text-align: center;
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.photo img {
+    width: 230px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.about {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.about p {
+    line-height: 1.7;
+}
+
+.timeline {
+    background-color: #e2ebf5;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.timeline li {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.quote {
+    background-color: #23395d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+blockquote {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-style: italic;
+}
+
+footer {
+    background-color: #dddddd;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+a {
+    color: #173d80;
+}
+
+@media screen and (max-width: 600px) {
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .photo img {
+        width: 180px;
+    }
+
+    blockquote {
+        font-size: 18px;
+        margin: 10px;
+    }
+}
