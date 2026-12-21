@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do Web App</title>
+  <link rel="stylesheet" href="style.css">
+</link>
+</head>
+<body>
+
+  <div class="container">
+    <h1>My To-Do List</h1>
+
+    <div class="input-box">
+      <input type="text" id="task-input" placeholder="Enter a new task...">
+      <button id="add-btn">Add Task</button>
+    </div>
+
+    <div class="list-section">
+      <div class="section-header">
+        <h2>Pending Tasks</h2>
+        <span id="pending-count" class="count">0 pending</span>
+      </div>
+      <ul id="pending-list"></ul>
+    </div>
+
+    <div class="list-section">
+      <div class="section-header">
+        <h2>Completed Tasks</h2>
+        <span id="completed-count" class="count">0 completed</span>
+      </div>
+      <ul id="completed-list"></ul>
+    </div>
+  </div>
+
+  <script src="script.js">
+  </script>
+
+</body>
+</html>
